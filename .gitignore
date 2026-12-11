@@ -1,0 +1,9 @@
+data/
+*.csv
+*.zip
+__pycache__/
+.venv/
+.env
+kaggle.json
+access_token
+.DS_Store
