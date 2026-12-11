@@ -21,8 +21,9 @@ for task, y in targets.items():
         frame.assign(target=y).to_csv(d / "train.csv", index=False)
         frame.to_csv(d / "test.csv", index=False)
         pd.DataFrame({"id": range(300), "target": 0}).to_csv(d / "sample_submission.csv", index=False)
-        score = run(d, d / "submission.csv", folds=3)
+        for library in ("lightgbm", "xgboost"):
+            score = run(d, d / "submission.csv", folds=3, library=library)
+            assert (score < 1.0) if task == "regression" else (score > 0.9), (task, library, score)
         out = pd.read_csv(d / "submission.csv")
         assert len(out) == 300 and out["target"].notna().all(), task
-        assert (score < 1.0) if task == "regression" else (score > 0.9), (task, score)
 print("ok")
